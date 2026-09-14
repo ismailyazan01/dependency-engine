@@ -1,0 +1,5 @@
+A Python dictionary associates keys with values.
+A document record might use a filename key and a text key to keep related information together.
+A list can hold many such records in a chosen order.
+Dictionary lookup provides access to a value through its key.
+Clear names make it easier to understand which values are file paths, document contents, or computed scores.

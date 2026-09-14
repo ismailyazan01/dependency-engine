@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" data-theme="luxury">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dependence Engine | Research mentoring</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@5.5.19/daisyui.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@5.5.19/themes.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.2.4/dist/index.global.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;line-height:1.65}
+.grid>*{min-width:0}
+p,h1,h2,h3,li,td,th,summary,a{overflow-wrap:anywhere}
+summary{cursor:pointer}
+details[open] summary{margin-bottom:1rem}
+table{table-layout:fixed;width:100%}
+td,th{vertical-align:top;white-space:normal!important}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--color-primary);outline-offset:4px}
+@media(max-width:620px){.overview th:nth-child(3),.overview td:nth-child(3){display:none}.overview th:first-child{width:35%}}
+@media print{body{color:#111;background:white}nav{display:none}details>*{display:block!important}section{break-inside:avoid}}
+</style>
+</head>
+<body class="bg-base-100 text-base-content">
+<main class="max-w-5xl mx-auto px-5 py-10 sm:px-10 sm:py-16">
+<header class="pb-9 border-b border-base-content/20">
+<p class="text-sm tracking-widest uppercase text-primary mb-4">Dependence Engine / Research mentoring</p>
+<h1 class="text-4xl sm:text-6xl font-semibold leading-tight max-w-3xl">One question.<br>One useful attempt.</h1>
+<p class="text-lg mt-6 max-w-2xl">Build a system you can explain, test, and improve. We will choose the next assignment from your working output and understanding.</p>
+<nav class="flex flex-wrap gap-3 mt-7" aria-label="Page navigation">
+<a class="btn btn-primary" href="#assignment">First assignment</a>
+<a class="btn btn-outline" href="#overview">Project overview</a>
+<a class="btn btn-ghost" href="#mentoring">How mentoring works</a>
+</nav>
+</header>
+
+<section class="py-8" aria-labelledby="starting-title">
+<div class="flex flex-wrap gap-3 items-center mb-3"><h2 id="starting-title" class="text-xl font-semibold">Your starting point</h2><span class="badge badge-outline">Confirmed in this conversation</span></div>
+<p>Nothing is implemented yet. You are comfortable writing small Python scripts and want room to figure out vector calculations independently. We will use objectives and checks, with explanations when useful.</p>
+<p id="pacing" class="text-sm mt-3 opacity-75">Available capacity: four hours per day until September 30, 2026. We will reassess when school begins. The first session is a flexible cap, not a deadline.</p>
+</section>
+
+<section id="assignment" class="card card-border bg-base-200 scroll-mt-6">
+<div class="card-body p-6 sm:p-9">
+<div class="flex flex-wrap gap-3 items-center"><span class="badge badge-primary">Active assignment 01</span><span class="text-sm opacity-80">One flexible four-hour session, including a break</span></div>
+<h2 class="text-3xl font-semibold mt-2">Document vectors you can explain.</h2>
+<p class="text-lg">What information does TF-IDF capture about your documents, and what does it miss?</p>
+<ol class="list-decimal pl-5 space-y-3 mt-4">
+<li><strong>60 minutes:</strong> Choose about 20 short text or Markdown documents. Start by loading three, printing filenames and previews, then extend to the collection. Predict which of the three are related before computing anything.</li>
+<li><strong>45 minutes:</strong> Read IIR section 6.2, linked below. Work out term frequency and document frequency for one word in three of your documents.</li>
+<li><strong>15 minutes:</strong> Take a break.</li>
+<li><strong>90 minutes:</strong> Compute TF-IDF. Inspect the matrix dimensions and vocabulary, then print the five highest-weight terms in three documents, or all retained terms if fewer than five.</li>
+<li><strong>30 minutes:</strong> Check that filenames match matrix rows. Explain the output and prepare a short check-in.</li>
+</ol>
+<div class="border-t border-base-content/20 pt-5 mt-5">
+<h3 class="font-semibold">Bring back</h3>
+<p>Your script or partial attempt, its output or error, and one surprising term weight or unresolved question. If setup or a concept consumes the block, bring back that obstacle.</p>
+<p class="mt-3"><strong>Done when:</strong> filenames match the correct matrix rows and you can explain a row, a column, term frequency, document frequency, and one relationship this representation could miss.</p>
+</div>
+<details class="mt-4">
+<summary class="font-semibold text-primary">Your reading assignment and optional lookup</summary>
+<p>Use Python's <a class="link" href="https://docs.python.org/3/library/pathlib.html">pathlib reference</a> for <code>Path.glob</code> or <code>Path.read_text</code> only if needed.</p>
+<p class="mt-3">Read <em>Introduction to Information Retrieval</em>, <a class="link" href="https://nlp.stanford.edu/IR-book/html/htmledition/term-frequency-and-weighting-1.html">section 6.2: Term frequency and weighting</a>, including its IDF and TF-IDF subsections. Return with an explanation of term frequency versus document frequency using your own collection. Use the <a class="link" href="https://scikit-learn.org/stable/modules/feature_extraction.html#tfidf-term-weighting">scikit-learn TF-IDF guide</a> to connect this to library behavior.</p>
+</details>
+</div>
+</section>
+
+<section id="overview" class="pt-12 scroll-mt-6">
+<h2 class="text-2xl font-semibold">The whole project, kept small</h2>
+<p class="mt-3 mb-5">Only the first subproject is active. Later work depends on what the results reveal.</p>
+<div class="rounded-box border border-base-content/20 overflow-hidden">
+<table class="table overview">
+<caption class="text-left text-sm p-4">Subprojects and the evidence needed to advance</caption>
+<thead><tr><th scope="col" class="w-1/4">Subproject</th><th scope="col">Concrete outcome</th><th scope="col" class="w-1/4">Entry condition</th></tr></thead>
+<tbody>
+<tr><th scope="row">01 / Explainable baseline</th><td>About 20 documents, TF-IDF, cosine scores, and five other documents per query. CLI output plus your explanation.</td><td>Active milestone</td></tr>
+<tr><th scope="row">02 / Investigate usefulness</th><td>A defined relationship, useful and misleading examples, and a small evaluation procedure.</td><td>Baseline output exists</td></tr>
+<tr><th scope="row">03 / Test one improvement</th><td>One justified change compared fairly with the baseline, including limitations.</td><td>A specific weakness is identified</td></tr>
+<tr><th scope="row">04 / Follow the evidence</th><td>A usable tool, a precise research study, or separate bounded work toward both.</td><td>Results and interests justify it</td></tr>
+</tbody>
+</table>
+</div>
+<details class="mt-5 p-5 rounded-box bg-base-200">
+<summary class="font-semibold">What happens to embeddings, graphs, and the bigger ambitions?</summary>
+<p>They remain options. Embeddings could address a lexical-matching weakness; a graph display could support exploration; graph methods or learned scores need a testable question; scaling needs a measured bottleneck. A business direction needs evidence from a real use case and potential users.</p>
+<p class="mt-3">At a research checkpoint, we will read the relevant primary literature, separate reproduction from a proposed contribution, and decide what evidence would support or disprove the hypothesis.</p>
+</details>
+</section>
+
+<section class="pt-10">
+<h2 class="text-2xl font-semibold">The four work units inside Version 0</h2>
+<div class="mt-5 space-y-3">
+<details class="p-5 rounded-box border border-base-content/20">
+<summary class="font-semibold">A / Load documents <span class="text-primary ml-2">First session</span></summary>
+<p>The input part of the assignment above. Finish with correct filename-to-text pairing and inspectable input.</p>
+</details>
+<details class="p-5 rounded-box border border-base-content/20">
+<summary class="font-semibold">B / Represent text with TF-IDF <span class="text-primary ml-2">First session</span></summary>
+<p>Inspect the matrix dimensions, shared vocabulary, and highest-weight terms for one document. Explain a row, a column, term frequency, and document frequency.</p>
+<p class="mt-3">Read IIR section 6.2 and use the <a class="link" href="https://scikit-learn.org/stable/modules/feature_extraction.html#tfidf-term-weighting">scikit-learn TF-IDF guide</a> for implementation. Record the IDF convention before comparing library output with a hand calculation.</p>
+</details>
+<details class="p-5 rounded-box border border-base-content/20">
+<summary class="font-semibold">C / Compute cosine and rank neighbors</summary>
+<p>Read IIR <a class="link" href="https://nlp.stanford.edu/IR-book/html/htmledition/the-vector-space-model-for-scoring-1.html">section 6.3: The vector space model for scoring</a>. Calculate cosine for x = (1, 1, 0) and y = (1, 0, 1), then predict what multiplying x by 3 does. Try the Python operations independently and compare with your calculation.</p>
+<p class="mt-3">Print up to five other documents, ordered by descending score. Exclude the query by identity and handle ties reproducibly. Make empty text and zero-vector behavior explicit when encountered.</p>
+</details>
+<details class="p-5 rounded-box border border-base-content/20">
+<summary class="font-semibold">D / Explain and inspect the baseline</summary>
+<p>Run on about 20 documents and save the output. Annotate one plausible ranking and one surprising or ambiguous ranking. Explain the transformations and distinguish implementation errors from limitations of the representation.</p>
+<p class="mt-3"><strong>Version 0 is complete at this point.</strong> Weak rankings are useful evidence for the next subproject.</p>
+</details>
+</div>
+</section>
+
+<section id="mentoring" class="pt-12 scroll-mt-6">
+<h2 class="text-2xl font-semibold">How I will mentor you</h2>
+<div class="grid md:grid-cols-2 gap-6 mt-6">
+<div><h3 class="font-semibold text-primary">Assignments and readings</h3><p class="mt-2">One active assignment, a concrete deliverable, a focused reading, and a completion check. We will skip familiar material and target gaps revealed by your attempts.</p></div>
+<div><h3 class="font-semibold text-primary">Help when you are stuck</h3><p class="mt-2">Bring the goal, attempt, expected result, and what happened. I will help isolate the obstacle and offer hints, explanations, examples, or bounded code help. You can ask directly for the level of help you need.</p></div>
+<div><h3 class="font-semibold text-primary">Research judgment</h3><p class="mt-2">We will formulate hypotheses, choose fair comparisons, inspect failures, and challenge unsupported interpretations. A similarity score does not establish probability, agreement, or statistical dependence.</p></div>
+<div><h3 class="font-semibold text-primary">Pacing and community</h3><p class="mt-2">Assignments contract around school, work, and rest. Check-ins end with a small restart point. I can also help prepare concrete questions for peers and human mentors as the project develops.</p></div>
+</div>
+<div class="bg-base-200 rounded-box p-6 mt-7">
+<h3 class="font-semibold">At the next check-in</h3>
+<p class="mt-2">What ran? What can you now explain? What remains unclear? What is the next smallest useful deliverable?</p>
+</div>
+</section>
+
+<footer class="border-t border-base-content/20 mt-12 pt-6 text-sm opacity-80">
+<p>Source: Dependence_Engine_Master_Context.md, especially sections 1, 6, 8-11, 14, and 18, plus your updates in this conversation. No implementation or research result has been marked complete.</p>
+<p class="mt-2">Design: Lavish's Tailwind / DaisyUI fallback, because this workspace has no existing product design system. This is a mentoring page, not a product UI.</p>
+</footer>
+</main>
+</body>
+</html>
