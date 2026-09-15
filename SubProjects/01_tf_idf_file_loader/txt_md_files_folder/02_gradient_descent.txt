@@ -1,0 +1,5 @@
+Gradient descent is a method for searching for a minimum of a differentiable function.
+At each step, it evaluates the gradient and moves in the opposite direction.
+The gradient contains the partial derivatives with respect to the input variables.
+The learning rate controls the size of each update.
+An excessively large learning rate can overshoot a minimum, while a small rate can make progress slow.

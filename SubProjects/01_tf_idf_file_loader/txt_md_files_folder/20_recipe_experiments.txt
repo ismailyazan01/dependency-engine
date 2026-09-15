@@ -1,0 +1,5 @@
+Improving a recipe can be treated as a small experiment.
+Begin with a version that can be repeated reliably.
+Change one ingredient amount or one preparation step, then compare the result with the original.
+For bread, the experiment might vary fermentation time while keeping flour and water amounts fixed.
+Record both appealing and disappointing results so later changes are guided by observations rather than memory alone.

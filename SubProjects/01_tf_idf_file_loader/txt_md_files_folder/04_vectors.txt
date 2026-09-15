@@ -1,0 +1,6 @@
+A vector can represent a direction, a displacement, or a collection of numerical features.
+Its Euclidean norm measures its length.
+The dot product multiplies corresponding coordinates and adds the results.
+For nonzero vectors, dividing the dot product by both vector lengths gives cosine similarity.
+This comparison depends on direction rather than magnitude.
+The coordinates must have corresponding meanings for the comparison to be useful.
