@@ -2,16 +2,30 @@ import math
 from pathlib import Path
 
 def tf(t, doc):
-    if len(doc.split()) == 0:
+    docList = []
+    for chr in doc.lower():
+        if ord(chr) == 10 or ord(chr) == 32 or (48 <= ord(chr) <= 57) or (97 <= ord(chr) <= 122):
+            docList.append(chr)
+        else:
+            docList.append(' ')
+    docStr = "".join(docList)
+    if len(docStr.split()) == 0:
         raise ValueError("Document cannot be empty")
     else:
-        return doc.lower().split().count(t.lower()) / len(doc.split())
+        return docStr.lower().split().count(t.lower()) / len(docStr.split())
 
 def idf(t, documents):
     numOfDocs = len(documents)
     tNumInDocs = 0
     for doc in documents:
-        if t.lower() in doc["text"].lower().split():
+        docList = []
+        for chr in doc["text"].lower():
+            if ord(chr) == 10 or ord(chr) == 32 or (48 <= ord(chr) <= 57) or (97 <= ord(chr) <= 122):
+                docList.append(chr)
+            else:
+                docList.append(' ')
+        docStr = "".join(docList)
+        if t.lower() in docStr.lower().split():
             tNumInDocs += 1
     if tNumInDocs == 0:
         raise ValueError("Term not found in the collection")
@@ -38,9 +52,9 @@ def readFiles():
 documents = readFiles()
 
 for doc in documents:
-    print(f"File Name: {doc["filename"]}")
-    print(f"Character Count: {len(doc["text"]) - len(doc["text"].split())}")
-    print(f"Documents First 100 Characters: {doc["text"][:100]}\n")
+    print(f"File Name: {doc['filename']}")
+    print(f"Character Count: {len(doc['text']) - len(doc['text'].split())}")
+    print(f"Documents First 100 Characters: {doc['text'][:100]}\n")
 print(f"Number of Documents: {len(documents)}\n")
 
-print(f"TF-IDF: {tf_idf(tf("the", documents[3]["text"]), idf("the", documents))}\n")
+print(f"TF-IDF: {tf_idf(tf('the', documents[3]['text']), idf('the', documents))}\n")
