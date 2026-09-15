@@ -1,5 +1,0 @@
-Probability assigns numerical values to events under a specified model.
-Conditional probability describes an event when another event is known to have occurred.
-Two events are independent when knowing one does not change the probability of the other, provided the conditioning event has positive probability.
-A numerical similarity score is not automatically a probability.
-Interpreting a score as a probability requires defining the event it is supposed to predict.

@@ -1,5 +1,0 @@
-A search program often sorts candidate documents by a numerical score.
-Descending order places the largest score first.
-The program should exclude the query document itself before returning its neighbors.
-Equal scores require a consistent tie-breaking rule, such as sorting by filename.
-When only two other documents exist, a request for five neighbors should return the available two rather than inventing additional results.

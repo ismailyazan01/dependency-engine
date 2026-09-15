@@ -1,5 +1,0 @@
-A snowboard changes direction as the rider manages balance, edge angle, and pressure.
-Linked turns alternate between the heel edge and the toe edge.
-On a gentle slope, controlled turns can help manage speed.
-The rider looks toward the intended path while keeping a balanced stance.
-Snow texture and slope steepness affect how the board responds during a turn.
