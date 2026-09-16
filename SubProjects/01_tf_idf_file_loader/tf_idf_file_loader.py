@@ -48,6 +48,30 @@ def read_files(dir_path_str):
             documents.append({"filename": file_name, "text": content, "filetype": file_type})
     return documents
 
+def vocabulary_dict(documents):
+    column_index = 0
+    vocabulary = {}
+    for doc in documents:
+        doc_text = normalize_text(doc["text"])
+        for word in doc_text.split():
+            if not vocabulary.get(word):
+                vocabulary[word] = column_index
+                column_index += 1
+    return vocabulary, column_index
+
+
+def tf_idf_matrix_maker(vocabulary, vocab_list_length, documents):
+    tf_idf_matrix = [
+        [None] * vocab_list_length
+        for _ in range(len(documents))
+    ]
+    for i in range(len(documents)):
+        doc_text = normalize_text(doc["text"])
+        doc_text_arr = doc_text.split()
+        for j in len(doc_text_arr):
+            tf_idf_matrix[i][j] = tf_idf(tf(doc_text_arr[j], doc_text), idf(doc_text_arr[j], documents)
+    return tf_idf_matrix
+
 documents = read_files("/Users/yazanismail/Documents/ChatGPT/dependence_engine/SubProjects/01_tf_idf_file_loader/txt_md_files_folder")
 
 for doc in documents:
