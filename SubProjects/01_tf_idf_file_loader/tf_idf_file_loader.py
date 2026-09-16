@@ -54,7 +54,7 @@ def vocabulary_dict(documents):
     for doc in documents:
         doc_text = normalize_text(doc["text"])
         for word in doc_text.split():
-            if not vocabulary.get(word):
+            if word not in vocabulary:
                 vocabulary[word] = column_index
                 column_index += 1
     return vocabulary, column_index
@@ -62,17 +62,27 @@ def vocabulary_dict(documents):
 
 def tf_idf_matrix_maker(vocabulary, vocab_list_length, documents):
     tf_idf_matrix = [
-        [None] * vocab_list_length
+        [0.0] * vocab_list_length
         for _ in range(len(documents))
     ]
     for i in range(len(documents)):
-        doc_text = normalize_text(doc["text"])
+        doc_text = normalize_text(documents[i]["text"])
         doc_text_arr = doc_text.split()
-        for j in len(doc_text_arr):
-            tf_idf_matrix[i][j] = tf_idf(tf(doc_text_arr[j], doc_text), idf(doc_text_arr[j], documents)
+        for j in range(len(doc_text_arr)):
+            tf_idf_matrix[i][vocabulary.get(doc_text_arr[j])] = tf_idf(tf(doc_text_arr[j], doc_text), idf(doc_text_arr[j], documents))
     return tf_idf_matrix
 
+def n_highest_matrix_in_m_list_documents(tf_idf_matrix, n, m):
+    n_highest_matrix_in_m_list = []
+    for i in range(len(m)):
+        mth_arr = tf_idf_matrix[m[i]].sorted()[:n]
+        n_highest_matrix_in_m_list.append({m[i]: mth_arr})
+    return n_highest_matrix_in_m_list
+
 documents = read_files("/Users/yazanismail/Documents/ChatGPT/dependence_engine/SubProjects/01_tf_idf_file_loader/txt_md_files_folder")
+
+vocabulary, vocab_size = vocabulary_dict(documents)
+tf_idf_matrix = tf_idf_matrix_maker(vocabulary, vocab_size, documents)
 
 for doc in documents:
     new_doc = normalize_text(doc["text"])
@@ -82,3 +92,5 @@ for doc in documents:
 print(f"Number of Documents: {len(documents)}\n")
 
 print(f"TF-IDF: {tf_idf(tf('the', documents[3]['text']), idf('the', documents))}\n")
+
+print(f"Matrix dimensions: {len(tf_idf_matrix)} x {vocab_size}")
