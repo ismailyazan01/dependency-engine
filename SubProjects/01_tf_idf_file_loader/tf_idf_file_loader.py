@@ -4,7 +4,7 @@ from pathlib import Path
 def normalize_text(doc_str):
     doc_list = []
     for doc_chr in doc_str.lower():
-        if ord(doc_chr) == 10 or ord(doc_chr) == 32 or (48 <= ord(doc_chr) <= 57) or (97 <= ord(doc_chr) <= 122):
+        if doc_chr.isalnum() or doc_chr.isspace():
             doc_list.append(doc_chr)
         else:
             doc_list.append(' ')
@@ -71,12 +71,28 @@ def tf_idf_matrix_maker(vocabulary, vocab_list_length, documents):
         for j in range(len(doc_text_arr)):
             tf_idf_matrix[i][vocabulary.get(doc_text_arr[j])] = tf_idf(tf(doc_text_arr[j], doc_text), idf(doc_text_arr[j], documents))
     return tf_idf_matrix
-
-def n_highest_matrix_in_m_list_documents(tf_idf_matrix, n, m):
+                    
+def n_highest_matrix_in_m_list_documents(tf_idf_matrix, top_n, rows_m_arr, vocabulary):
     n_highest_matrix_in_m_list = []
-    for i in range(len(m)):
-        mth_arr = tf_idf_matrix[m[i]].sorted()[:n]
-        n_highest_matrix_in_m_list.append({m[i]: mth_arr})
+    for mth_row_index in rows_m_arr: # mth_row_index = 0, rows_m_arr = [0, 1]
+        cur_row = tf_idf_matrix[mth_row_index] # cur_row = [0.0, 0.042, 0.01223]
+        nth_highest_cur_row_sorted = sorted(cur_row, reverse=True)[:top_n] # nth_highest_cur_row_sorted = [0.042, 0.01223, 0.0]
+        ith_nth_column_index_set = set() # ith_nth_column_index_set = {}
+        ith_nth_column_index_arr = [] # ith_nth_column_index_arr = []
+        for ith_nth_num in nth_highest_cur_row_sorted: # ith_nth_num = 0.042
+            for cur_num_i in range(len(cur_row)): # cur_num_i = 0, range(len(cur_row)) = [0, 1, 2, 3)
+                if cur_row[cur_num_i] == ith_nth_num and cur_num_i not in ith_nth_column_index_set:
+                    ith_nth_column_index_set.add(cur_num_i)
+                    ith_nth_column_index_arr.append(cur_num_i)
+        ith_nth_column_term_arr = []
+        for i in range(top_n):
+            for key, value in vocabulary.items():
+                if value == ith_nth_column_index_arr[i]:
+                    ith_nth_column_term_arr.append(key)
+        cur_row_of_dicts = []
+        for j in range(top_n):
+            cur_row_of_dicts.append({ith_nth_column_term_arr[j]: nth_highest_cur_row_sorted[j]})
+        n_highest_matrix_in_m_list.append(cur_row_of_dicts)
     return n_highest_matrix_in_m_list
 
 documents = read_files("/Users/yazanismail/Documents/ChatGPT/dependence_engine/SubProjects/01_tf_idf_file_loader/txt_md_files_folder")
@@ -93,4 +109,10 @@ print(f"Number of Documents: {len(documents)}\n")
 
 print(f"TF-IDF: {tf_idf(tf('the', documents[3]['text']), idf('the', documents))}\n")
 
-print(f"Matrix dimensions: {len(tf_idf_matrix)} x {vocab_size}")
+print(f"Matrix dimensions: {len(tf_idf_matrix)} x {vocab_size}\n")
+
+n = 3
+m = [1, 3, 19]
+n_highest_matrix_in_m_list = n_highest_matrix_in_m_list_documents(tf_idf_matrix, n, m, vocabulary)
+for i in range(len(m)):
+    print(f"Top {n} Highest TF-IDF Weights in Document {documents[m[i]]['filename']}: {n_highest_matrix_in_m_list[i]}")
