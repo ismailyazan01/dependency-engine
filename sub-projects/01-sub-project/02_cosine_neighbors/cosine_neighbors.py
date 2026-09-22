@@ -30,3 +30,14 @@ def dotting(row1, row2):
     for x, y in zip(row1, row2):
         dotted += x*y
     return dotted
+    
+def top_n_neighbors(matrix, n):
+    neighbors_matrix = []
+    for row_i in range(len(matrix)):
+        ith_nth_neighbors = []
+        for sim_j in range(len(matrix)):
+            if row_i != sim_j:
+                ith_nth_neighbors.append((row_i, sim_j, matrix[row_i][sim_j]))
+        ith_nth_neighbors = sorted(ith_nth_neighbors, key=lambda item: item[2], reverse=True)
+        neighbors_matrix.append(ith_nth_neighbors[:n])
+    return neighbors_matrix
