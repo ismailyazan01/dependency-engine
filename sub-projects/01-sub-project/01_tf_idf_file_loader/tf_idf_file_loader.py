@@ -100,25 +100,28 @@ def n_highest_matrix_in_m_list_documents(tf_idf_matrix, top_n, rows_m_arr, words
         n_highest_matrix_in_m_list.append(cur_row_of_dicts)
     return n_highest_matrix_in_m_list
 
-documents = read_files(Path(__file__).resolve().parent / "txt_md_files_folder")
+def method_calls(print_bool):
+    documents = read_files(Path(__file__).resolve().parent / "txt_md_files_folder")
 
-vocabulary, vocab_size = vocabulary_dict(documents)
-words_by_column = column_to_word(vocabulary)
-tf_idf_matrix = tf_idf_matrix_maker(vocabulary, vocab_size, documents)
+    vocabulary, vocab_size = vocabulary_dict(documents)
+    words_by_column = column_to_word(vocabulary)
+    tf_idf_matrix = tf_idf_matrix_maker(vocabulary, vocab_size, documents)
+    if print_bool:
+        for doc in documents:
+            new_doc = normalize_text(doc["text"])
+            print(f"File Name: {doc['filename']}")
+            print(f"Character Count: {len(new_doc)}")
+            print(f"First 100 Characters: {new_doc[:100]}\n")
+        print(f"Number of Documents: {len(documents)}\n")
 
-for doc in documents:
-    new_doc = normalize_text(doc["text"])
-    print(f"File Name: {doc['filename']}")
-    print(f"Character Count: {len(new_doc)}")
-    print(f"First 100 Characters: {new_doc[:100]}\n")
-print(f"Number of Documents: {len(documents)}\n")
+        print(f"TF-IDF: {tf_idf(tf('the', documents[3]['text']), idf('the', documents))}\n")
 
-print(f"TF-IDF: {tf_idf(tf('the', documents[3]['text']), idf('the', documents))}\n")
+        print(f"Matrix dimensions: {len(tf_idf_matrix)} x {vocab_size}\n")
 
-print(f"Matrix dimensions: {len(tf_idf_matrix)} x {vocab_size}\n")
-
-n = 3
-m = [1, 3, 19]
-n_highest_matrix_in_m_list = n_highest_matrix_in_m_list_documents(tf_idf_matrix, n, m, words_by_column)
-for i in range(len(m)):
-    print(f"Top {n} Highest TF-IDF Weights in Document {documents[m[i]]['filename']}: {n_highest_matrix_in_m_list[i]}")
+    n = 3
+    m = [1, 3, 19]
+    n_highest_matrix_in_m_list = n_highest_matrix_in_m_list_documents(tf_idf_matrix, n, m, words_by_column)
+    if print_bool:
+        for i in range(len(m)):
+            print(f"Top {n} Highest TF-IDF Weights in Document {documents[m[i]]['filename']}: {n_highest_matrix_in_m_list[i]}")
+    return tf_idf_matrix, words_by_column, documents
