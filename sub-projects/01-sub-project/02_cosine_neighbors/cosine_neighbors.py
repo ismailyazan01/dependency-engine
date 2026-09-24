@@ -53,17 +53,23 @@ def top_n_neighbors(matrix, n):
     return neighbors_matrix
 
 def method_calls_two():
+    top_n = 5
     tf_idf_matrix, words_by_column, documents = tf_idf_file_loader.method_calls(False)
-    neighbors_matrix = top_n_neighbors(tf_idf_matrix, 5)
+    similarity_matrix = calculating_similarity(tf_idf_matrix)
+    neighbors_matrix = top_n_neighbors(similarity_matrix, top_n)
+    
+    print(neighbors_matrix)
+    print(len(tf_idf_matrix))
+    print(len(documents))
 
     for doc_i in range(len(documents)):
         filename = documents[doc_i]["filename"]
         print(f"Files {filename}'s Top {len(neighbors_matrix[doc_i])} Neighbors:")
-        for nth_neighbor_index in range(len(neighbors_matrix)):
-            score = neighbors_matrix[nth_neighbor_index][2]
-            column = neighbors_matrix[nth_neighbor_index][1]
-            word = words_by_column[column]
-            print(f"{nth_neighbor_index + 1}.) Word: {word}, Score: {score}")
+        for nth_neighbor_index in range(len(neighbors_matrix[doc_i])):
+            score = neighbors_matrix[doc_i][nth_neighbor_index][2]
+            neighbors_doc_index = neighbors_matrix[doc_i][nth_neighbor_index][1]
+            neighbor_filename = documents[neighbors_doc_index]["filename"]
+            print(f"{nth_neighbor_index + 1}.) File: {neighbor_filename}, Score: {score}")
         print("\n")
 
 method_calls_two()
