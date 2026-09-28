@@ -1,0 +1,70 @@
+{
+  "python": "3.14.6",
+  "cases": {
+    "checked_in_20": {
+      "exit_code": 0,
+      "last_error": null,
+      "documents": 20,
+      "counts": [
+        5
+      ],
+      "self_excluded": true,
+      "descending": true
+    },
+    "three_docs": {
+      "exit_code": 1,
+      "last_error": "IndexError: list index out of range"
+    },
+    "one_doc": {
+      "exit_code": 1,
+      "last_error": "IndexError: list index out of range"
+    },
+    "empty_document": {
+      "exit_code": 1,
+      "last_error": "TypeError: Vectors must contain non-zero numbers."
+    },
+    "all_same_vocabulary": {
+      "exit_code": 1,
+      "last_error": "TypeError: Vectors must contain non-zero numbers."
+    },
+    "duplicate_pair": {
+      "exit_code": 0,
+      "last_error": null,
+      "documents": 21,
+      "counts": [
+        5
+      ],
+      "self_excluded": true,
+      "descending": true,
+      "reciprocal_duplicates_score_one": true
+    }
+  },
+  "numeric_checks": {
+    "xy_half": true,
+    "xz_zero": true,
+    "positive_scale_invariant": true,
+    "corpus_symmetric": true,
+    "corpus_diagonal_one": true,
+    "tie_order_preserves_input_index": true,
+    "matrix_shape": [
+      20,
+      572
+    ],
+    "import_printed_lines": 163
+  },
+  "sample_neighbors": [
+    "Files 01_derivatives.md's Top 5 Neighbors:",
+    "1.) File: 02_gradient_descent.txt, Score: 0.09479582991426215",
+    "Files 02_gradient_descent.txt's Top 5 Neighbors:",
+    "1.) File: 01_derivatives.md, Score: 0.09479582991426215",
+    "Files 03_sourdough.md's Top 5 Neighbors:",
+    "1.) File: 17_bread_fermentation.md, Score: 0.16687620879327617"
+  ],
+  "audit_date": "2026-09-27",
+  "repository": "ismailyazan01/dependency-engine",
+  "local_commit": "39d44a4876449f6f142860281fbefa1d7cc340fc",
+  "github_main_commit": "39d44a4876449f6f142860281fbefa1d7cc340fc",
+  "recent_github_actions_runs": [],
+  "variant_method": "Temporary copies of the subproject, changing only copied corpus fixtures; actual CLI entry point used.",
+  "source_code_changed": false
+}

@@ -41,13 +41,28 @@ The context reports MATH 208, MATH 300, MATH 394, and CSE 373 among completed co
 
 The first assignment combined work units A and B into one deliverable: document vectors Yazan can inspect and explain.
 
-## Current progress - September 19, 2026
+## Current progress - September 27, 2026
 
 **Assignment 1:** Completed, as reported by Yazan on September 19, 2026.
-The code and results have not yet been reviewed in this mentoring conversation.
-**Assignment 2:** Active; see [Second session: find and explain each document's nearest neighbors](#second-session-find-and-explain-each-documents-nearest-neighbors).
-This assignment covers work units C and D and is intended to complete the Version 0 baseline.
+**Assignment 2:** Completed, as reported by Yazan on September 27, 2026.
+The September 27 audit verified the 20-document neighbor CLI and basic cosine properties at commit `39d44a4`, while reproducing failures on smaller collections and zero vectors.
+Learner hand calculations and interpretation notes have not been reviewed here.
+**Assignment 3:** Active - validate the baseline and measure its usefulness.
+Its correctness work addresses the audit findings before a small relevance pilot.
 Later assignments remain provisional.
+
+## Assignment documentation
+
+Keep assignment instructions and results in the separate subproject documentation folders.
+This plan holds mentoring principles, status, and links.
+
+| Assignment | Status | Documentation |
+|---|---|---|
+| 1. Document vectors | Completed by report | [TF-IDF and file loading](sub-projects-documentation/01-sub-project-documentation/01-tf-idf-file-loader-documentation.md) |
+| 2. Nearest neighbors | Completed by report; core run audited | [Cosine neighbors](sub-projects-documentation/01-sub-project-documentation/02-cosine-neighbors-documentation.md) |
+| 3. Baseline validation | Active | [Assignment 3](sub-projects-documentation/01-sub-project-documentation/03-baseline-validation-documentation.md) |
+
+See the [September 27 repository audit](sub-projects-documentation/01-sub-project-documentation/03-baseline-validation-audit.md) for findings, checks actually run, and evidence limits.
 
 ## Whole-project overview
 

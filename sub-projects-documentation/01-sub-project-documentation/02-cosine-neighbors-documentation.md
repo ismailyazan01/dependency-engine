@@ -1,6 +1,7 @@
 ## Second session: find and explain each document's nearest neighbors
 
-**Status:** Active assignment 2, assigned September 19, 2026.
+**Status:** Completed, as reported by Yazan on September 27, 2026; originally assigned September 19, 2026.
+The September 27 audit verified the 20-document CLI and basic numerical checks; remaining input-handling issues are assigned in [Assignment 3](03-baseline-validation-documentation.md).
 
 **Research question:** Does similarity in this vector representation match the relationships I expected between my documents?
 
@@ -113,5 +114,3 @@ If you cannot access the reading offline, record that it remains unread and use 
 Bring back your code, saved neighbor output, hand calculations, and interpretation note.
 You are finished when the program works and you can explain how the vectors become rankings, why normalization matters, and why a cosine score of 0.8 does not mean an 80% probability of relatedness.
 If a concept or implementation issue consumes the work block, bring back your partial attempt and the smallest reproducible blocker.
-
-## Progress, pacing, and support
